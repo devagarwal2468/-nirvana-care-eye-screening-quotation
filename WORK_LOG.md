@@ -5,3 +5,7 @@
 - 3 Opus research agents launch (01/02/03).
 - `research/00_prd_analysis_and_effort.md` likha: gaps (14 sawal), approach, effort ≈ 524–680 h.
 - Machine pe PDF ke liye google-chrome headless available (weasyprint nahi).
+- All 3 Opus agents finished: research/01 (technical + running cost), 02 (compliance), 03 (pricing).
+- Lead checks: Claude prices ✅, DPDP dates ✅ (PIB), CDSCO exclusion ✅ (primary PDF), GST ⚠️ secondary only, Textract ⚠️ — see VERIFICATION.md.
+- Wrote quotation/QUOTATION.md (15 sections) + build_pdf.py → QUOTATION.pdf (8 pages, visually checked p1 and p4).
+- Repo pushed to github.com/devagarwal2468/-nirvana-care-eye-screening-quotation (public).
