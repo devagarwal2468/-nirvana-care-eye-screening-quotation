@@ -1,80 +1,92 @@
 #!/usr/bin/env node
-// Build an editable Word file from a quotation Markdown file.
+// Build an editable, formal (black and white) Word file from a quotation Markdown file.
 // Usage: node tools/build_docx.js quotation/QUOTATION_45K.md   -> quotation/QUOTATION_45K.docx
-// Supports the same small Markdown subset as quotation/build_pdf.py:
-// #/##/### headings, paragraphs, "- " bullets, "1. " numbered lists, pipe tables,
-// **bold**, `code`, "---" rules (ignored), "<!-- pagebreak -->".
+// Same Markdown subset as quotation/build_pdf.py: #/##/### headings, paragraphs, "- " bullets,
+// "1. " lists, pipe tables (empty header = key/value table; empty first cell = group row),
+// **bold**, `code`, "<!-- letterhead -->" (first-page letterhead), "<!-- pagebreak -->".
 const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell,
   WidthType, ShadingType, BorderStyle, AlignmentType, LevelFormat, PageBreak,
-  Header, Footer, PageNumber, HeadingLevel, TableLayoutType, VerticalAlign,
+  Header, Footer, PageNumber, HeadingLevel, TableLayoutType, VerticalAlign, UnderlineType,
 } = require("docx");
 
 const src = path.resolve(process.argv[2] || "quotation/QUOTATION_45K.md");
 const out = src.replace(/\.md$/, ".docx");
-const logoPath = path.join(path.dirname(src), "logo-512.png");
+const logoPath = path.join(path.dirname(src), "logo-gray.png");
 const md = fs.readFileSync(src, "utf8");
 
-const NAVY = "141C4D", BLUE = "1F45EC", GREY = "5B6B73", LINE = "D9E1F2", TINT = "EEF4FF", ZEBRA = "F5F8FF";
-const FONT = "Arial";
-const PAGE_W = 11906, MARGIN = 1080, CONTENT_W = PAGE_W - 2 * MARGIN; // A4, 0.75 in margins
+const FONT = "Times New Roman";
+const BLACK = "000000", HEAD = "E6E6E6", SOFT = "F0F0F0";
+const PAGE_W = 11906, PAGE_H = 16838, MARGIN = 850; // A4, 15 mm side margins
+const CONTENT_W = PAGE_W - 2 * MARGIN;
+const BODY = 20, SMALL = 18, TINY = 16; // half-points: 10 pt, 9 pt, 8 pt
 
-const qnoLine = md.split("\n").find((l) => l.startsWith("| **Quotation no.**"));
-const QNO = qnoLine ? qnoLine.split("|")[2].trim() : "Quotation";
+const qLine = md.split("\n").find((l) => /^\| \*\*Quotation no\.\*\*/i.test(l));
+const QNO = qLine ? qLine.split("|")[2].trim() : "";
 
-function runs(text, opts = {}) {
-  // split on **bold** and `code`
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean);
-  return parts.map((p) => {
-    if (p.startsWith("**")) return new TextRun({ text: p.slice(2, -2), bold: true, color: opts.color || NAVY, font: FONT, size: opts.size });
-    if (p.startsWith("`")) return new TextRun({ text: p.slice(1, -1), font: "Consolas", size: opts.size ? opts.size - 2 : 18, color: opts.color });
-    return new TextRun({ text: p, font: FONT, size: opts.size, color: opts.color, bold: opts.bold });
+function runs(text, o = {}) {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map((p) => {
+    if (p.startsWith("**")) return new TextRun({ text: p.slice(2, -2), bold: true, font: FONT, size: o.size || BODY });
+    if (p.startsWith("`")) return new TextRun({ text: p.slice(1, -1), font: "Courier New", size: (o.size || BODY) - 2 });
+    return new TextRun({ text: p, font: FONT, size: o.size || BODY, bold: o.bold });
   });
 }
 
 const splitRow = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+const line = { style: BorderStyle.SINGLE, size: 4, color: BLACK };
+const borders = { top: line, bottom: line, left: line, right: line };
 
 function makeTable(rows) {
   const header = splitRow(rows[0]);
   const body = rows.slice(2).map(splitRow);
   const kv = header.every((h) => h === "");
-  const ncol = header.length;
-  // column widths proportional to content length (capped), summing to CONTENT_W
-  const lens = Array.from({ length: ncol }, (_, i) =>
-    Math.min(60, Math.max(6, ...[header, ...body].map((r) => (r[i] || "").replace(/\*\*|`/g, "").length))));
-  const total = lens.reduce((a, b) => a + b, 0);
-  const widths = lens.map((l) => Math.floor((l / total) * CONTENT_W));
-  widths[ncol - 1] += CONTENT_W - widths.reduce((a, b) => a + b, 0);
-  const border = { style: BorderStyle.SINGLE, size: 4, color: LINE };
-  const borders = { top: border, bottom: border, left: border, right: border };
-  const cell = (text, i, { head = false, shade } = {}) =>
-    new TableCell({
-      width: { size: widths[i], type: WidthType.DXA },
-      borders,
-      verticalAlign: VerticalAlign.TOP,
-      shading: head ? { fill: NAVY, type: ShadingType.CLEAR, color: "auto" }
-        : shade ? { fill: shade, type: ShadingType.CLEAR, color: "auto" } : undefined,
-      margins: { top: 50, bottom: 50, left: 90, right: 90 },
-      children: [new Paragraph({ spacing: { before: 0, after: 0 },
-        children: runs(text, head ? { color: "FFFFFF", bold: true, size: 17 } : { size: 17 }) })],
-    });
+  const sign = header[0] && header[0].startsWith("For ");
+  const n = header.length;
+  const numcol = ["No.", "Week", "#"].includes(header[0]);
+  const amt = header.map((h) => h === "Amount");
+  const ref = header.map((h) => h.startsWith("PRD ref"));
+  // widths: fixed small columns, rest by content length
+  const fixed = header.map((h, i) => (i === 0 && numcol ? 620 : ref[i] ? 1150 : amt[i] ? 2300 : kv && i === 0 ? 1900 : 0));
+  const free = CONTENT_W - fixed.reduce((a, b) => a + b, 0);
+  const lens = header.map((_, i) => (fixed[i] ? 0 : Math.min(70, Math.max(8, ...[header, ...body].map((r) => (r[i] || "").replace(/\*\*|`/g, "").length)))));
+  const lsum = lens.reduce((a, b) => a + b, 0) || 1;
+  const widths = header.map((_, i) => fixed[i] || Math.floor((lens[i] / lsum) * free));
+  widths[n - 1] += CONTENT_W - widths.reduce((a, b) => a + b, 0);
+
+  const cell = (text, i, o = {}) => new TableCell({
+    width: { size: o.span ? CONTENT_W : widths[i], type: WidthType.DXA },
+    columnSpan: o.span || undefined,
+    borders,
+    verticalAlign: sign && !o.head ? VerticalAlign.BOTTOM : VerticalAlign.TOP,
+    shading: o.fill ? { fill: o.fill, type: ShadingType.CLEAR, color: "auto" } : undefined,
+    margins: { top: 40, bottom: 40, left: 90, right: 90 },
+    children: [new Paragraph({
+      spacing: { before: sign && !o.head ? 360 : 0, after: 0 },
+      alignment: i === 0 && numcol && !o.span ? AlignmentType.CENTER : amt[i] ? AlignmentType.RIGHT : AlignmentType.LEFT,
+      children: runs(text, { size: SMALL, bold: o.head || o.bold }),
+    })],
+  });
   const trs = [];
-  if (!kv) trs.push(new TableRow({ tableHeader: true, children: header.map((h, i) => cell(h, i, { head: true })) }));
-  body.forEach((r, ri) => trs.push(new TableRow({ cantSplit: true, children: Array.from({ length: ncol }, (_, i) =>
-    cell(r[i] || "", i, { shade: kv && i === 0 ? TINT : (ri % 2 === 1 ? ZEBRA : undefined) })) })));
+  if (!kv) trs.push(new TableRow({ tableHeader: true, children: header.map((h, i) => cell(h, i, { head: true, fill: HEAD })) }));
+  for (const r of body) {
+    if (!kv && r[0] === "" && r.slice(1).some(Boolean)) {
+      trs.push(new TableRow({ cantSplit: true, children: [cell(r.slice(1).filter(Boolean).join(" "), 0, { span: n, fill: SOFT, bold: true })] }));
+      continue;
+    }
+    trs.push(new TableRow({ cantSplit: true, children: header.map((_, i) => cell(r[i] || "", i, { fill: kv && i === 0 ? SOFT : undefined, bold: kv && i === 0 })) }));
+  }
   return new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: widths, layout: TableLayoutType.FIXED, rows: trs });
 }
 
 const children = [];
-let listInstance = 0;
-const lines = md.split("\n");
-let para = [];
+let listInstance = 0, para = [];
 const flush = () => {
-  if (para.length) children.push(new Paragraph({ spacing: { after: 100 }, children: runs(para.join(" "), { size: 19 }) }));
+  if (para.length) children.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 80 }, children: runs(para.join(" ")) }));
   para = [];
 };
+const lines = md.split("\n");
 for (let i = 0; i < lines.length; ) {
   const s = lines[i].trim();
   if (!s) { flush(); i++; continue; }
@@ -83,9 +95,14 @@ for (let i = 0; i < lines.length; ) {
   const h = s.match(/^(#{1,3})\s+(.*)$/);
   if (h) {
     flush();
-    const lvl = h[1].length;
-    children.push(new Paragraph({ heading: [HeadingLevel.TITLE, HeadingLevel.HEADING_1, HeadingLevel.HEADING_2][lvl - 1],
-      children: [new TextRun({ text: h[2].replace(/\*\*/g, "") })] }));
+    const t = h[2].replace(/\*\*/g, "");
+    if (h[1].length === 1) {
+      children.push(new Paragraph({ heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER,
+        children: [new TextRun({ text: t, underline: { type: UnderlineType.SINGLE } })] }));
+    } else {
+      children.push(new Paragraph({ heading: h[1].length === 2 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2,
+        children: [new TextRun({ text: h[1].length === 2 ? t.toUpperCase() : t })] }));
+    }
     i++; continue;
   }
   if (s.startsWith("|")) {
@@ -93,17 +110,15 @@ for (let i = 0; i < lines.length; ) {
     const rows = [];
     while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(lines[i++]);
     children.push(makeTable(rows));
-    children.push(new Paragraph({ spacing: { after: 60 }, children: [] }));
+    children.push(new Paragraph({ spacing: { after: 40 }, children: [] }));
     continue;
   }
   if (/^(- |\d+\. )/.test(s)) {
     flush();
-    const ordered = /^\d+\. /.test(s);
-    const inst = ++listInstance;
+    const ordered = /^\d+\. /.test(s), inst = ++listInstance;
     while (i < lines.length && /^\s*(- |\d+\. )/.test(lines[i])) {
-      const t = lines[i].replace(/^\s*(- |\d+\. )/, "");
       children.push(new Paragraph({ numbering: { reference: ordered ? "num" : "bul", level: 0, instance: inst },
-        spacing: { after: 40 }, children: runs(t, { size: 19 }) }));
+        alignment: AlignmentType.JUSTIFIED, spacing: { after: 30 }, children: runs(lines[i].replace(/^\s*(- |\d+\. )/, "")) }));
       i++;
     }
     continue;
@@ -112,59 +127,66 @@ for (let i = 0; i < lines.length; ) {
 }
 flush();
 
-const noBorder = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
-const nb = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
-const headerTable = new Table({
-  width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: [700, CONTENT_W - 700 - 2600, 2600], layout: TableLayoutType.FIXED,
-  rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 700, type: WidthType.DXA }, borders: nb, verticalAlign: VerticalAlign.CENTER,
-      children: [new Paragraph({ children: [new ImageRun({ type: "png", data: fs.readFileSync(logoPath), transformation: { width: 34, height: 34 } })] })] }),
-    new TableCell({ width: { size: CONTENT_W - 3300, type: WidthType.DXA }, borders: nb, verticalAlign: VerticalAlign.CENTER, children: [
-      new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: "Tattva Tech Solutions", bold: true, size: 26, color: NAVY, font: FONT })] }),
-      new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: "Tansen Nagar, Gwalior, Madhya Pradesh · +91 91311 95754 · tattvatechsolutions.in", size: 15, color: GREY, font: FONT })] }),
-    ] }),
-    new TableCell({ width: { size: 2600, type: WidthType.DXA }, borders: nb, verticalAlign: VerticalAlign.CENTER, children: [
-      new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [new TextRun({ text: "QUOTATION", bold: true, size: 22, color: BLUE, font: FONT, characterSpacing: 40 })] }),
-      new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [new TextRun({ text: `${QNO} · Confidential`, size: 15, color: GREY, font: FONT })] }),
-    ] }),
-  ] })],
-});
+// first-page letterhead
+const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+const nb = { top: none, bottom: none, left: none, right: none };
+const LOGO_W = 1100;
+const letterhead = [
+  new Table({
+    width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: [LOGO_W, CONTENT_W - 2 * LOGO_W, LOGO_W], layout: TableLayoutType.FIXED,
+    rows: [new TableRow({ children: [
+      new TableCell({ width: { size: LOGO_W, type: WidthType.DXA }, borders: nb, verticalAlign: VerticalAlign.CENTER,
+        children: [new Paragraph({ children: [new ImageRun({ type: "png", data: fs.readFileSync(logoPath), transformation: { width: 50, height: 50 } })] })] }),
+      new TableCell({ width: { size: CONTENT_W - 2 * LOGO_W, type: WidthType.DXA }, borders: nb, verticalAlign: VerticalAlign.CENTER, children: [
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [new TextRun({ text: "TATTVA TECH SOLUTIONS", bold: true, size: 38, font: FONT, characterSpacing: 30 })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: "Tansen Nagar, Gwalior, Madhya Pradesh", size: SMALL + 1, font: FONT })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: "Phone: +91 91311 95754  |  Website: tattvatechsolutions.in", size: SMALL + 1, font: FONT })] }),
+      ] }),
+      new TableCell({ width: { size: LOGO_W, type: WidthType.DXA }, borders: nb, children: [new Paragraph({ children: [] })] }),
+    ] })],
+  }),
+  new Paragraph({ spacing: { after: 0 }, border: { bottom: { style: BorderStyle.DOUBLE, size: 6, color: BLACK, space: 1 } }, children: [] }),
+];
+const runningHead = [new Paragraph({
+  tabStops: [{ type: "right", position: CONTENT_W }],
+  border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: BLACK, space: 2 } },
+  children: [new TextRun({ text: "Tattva Tech Solutions", size: TINY, font: FONT }), new TextRun({ text: `\tQuotation No. ${QNO}`, size: TINY, font: FONT })],
+})];
+const footer = new Footer({ children: [new Paragraph({
+  tabStops: [{ type: "right", position: CONTENT_W }],
+  border: { top: { style: BorderStyle.SINGLE, size: 4, color: BLACK, space: 2 } },
+  children: [
+    new TextRun({ text: `Tattva Tech Solutions  |  Quotation No. ${QNO}`, size: TINY, font: FONT }),
+    new TextRun({ text: "\tPage ", size: TINY, font: FONT }),
+    new TextRun({ children: [PageNumber.CURRENT], size: TINY, font: FONT }),
+    new TextRun({ text: " of ", size: TINY, font: FONT }),
+    new TextRun({ children: [PageNumber.TOTAL_PAGES], size: TINY, font: FONT }),
+  ],
+})] });
 
 const doc = new Document({
   creator: "Tattva Tech Solutions",
-  title: `Quotation ${QNO} — Nirvana Care Digital Eye Screening Report System`,
+  title: `Quotation ${QNO} — Tattva Tech Solutions`,
   styles: {
-    default: { document: { run: { font: FONT, size: 19, color: "1D2B33" } } },
+    default: { document: { run: { font: FONT, size: BODY, color: BLACK } } },
     paragraphStyles: [
-      { id: "Title", name: "Title", basedOn: "Normal", run: { font: FONT, size: 30, bold: true, color: NAVY },
-        paragraph: { spacing: { before: 60, after: 140 }, keepNext: true } },
+      { id: "Title", name: "Title", basedOn: "Normal", run: { font: FONT, size: 28, bold: true, characterSpacing: 60 },
+        paragraph: { spacing: { before: 120, after: 120 }, keepNext: true } },
       { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
-        run: { font: FONT, size: 23, bold: true, color: NAVY },
-        paragraph: { spacing: { before: 200, after: 80 }, keepNext: true, outlineLevel: 0,
-          border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "DBE6FF", space: 2 } } } },
+        run: { font: FONT, size: 22, bold: true }, paragraph: { spacing: { before: 140, after: 50 }, keepNext: true, outlineLevel: 0 } },
       { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true,
-        run: { font: FONT, size: 20, bold: true, color: "1935CF" },
-        paragraph: { spacing: { before: 140, after: 60 }, keepNext: true, outlineLevel: 1 } },
+        run: { font: FONT, size: 21, bold: true }, paragraph: { spacing: { before: 100, after: 40 }, keepNext: true, outlineLevel: 1 } },
     ],
   },
   numbering: { config: [
-    { reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
-      style: { paragraph: { indent: { left: 360, hanging: 240 } } } }] },
-    { reference: "num", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT,
-      style: { paragraph: { indent: { left: 400, hanging: 300 } } } }] },
+    { reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 340, hanging: 220 } } } }] },
+    { reference: "num", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 380, hanging: 280 } } } }] },
   ] },
   sections: [{
-    properties: { page: { size: { width: PAGE_W, height: 16838 }, margin: { top: 1300, bottom: 900, left: MARGIN, right: MARGIN, header: 400, footer: 400 } } },
-    headers: { default: new Header({ children: [headerTable,
-      new Paragraph({ spacing: { after: 0 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: BLUE, space: 1 } }, children: [] })] }) },
-    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-      new TextRun({ text: `Tattva Tech Solutions · Quotation ${QNO} · Page `, size: 15, color: GREY, font: FONT }),
-      new TextRun({ children: [PageNumber.CURRENT], size: 15, color: GREY, font: FONT }),
-      new TextRun({ text: " of ", size: 15, color: GREY, font: FONT }),
-      new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 15, color: GREY, font: FONT }),
-    ] })] }) },
+    properties: { titlePage: true, page: { size: { width: PAGE_W, height: PAGE_H }, margin: { top: 900, bottom: 900, left: MARGIN, right: MARGIN, header: 450, footer: 400 } } },
+    headers: { first: new Header({ children: letterhead }), default: new Header({ children: runningHead }) },
+    footers: { first: footer, default: footer },
     children,
   }],
 });
-
 Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(out, buf); console.log(`wrote ${out} (${buf.length} bytes)`); });

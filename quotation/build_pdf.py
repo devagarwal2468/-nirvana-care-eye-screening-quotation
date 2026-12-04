@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Build quotation/QUOTATION.pdf from quotation/QUOTATION.md.
+"""Build a formal (black and white) quotation PDF from a Markdown file.
 
-QUOTATION.md is the single source. This script converts the small markdown
-subset it uses (headings, paragraphs, bullet/numbered lists, tables, bold,
-inline code, horizontal rules) to styled HTML, then prints it to PDF with
-headless Google Chrome.
+Usage:  python3 quotation/build_pdf.py [file.md]   (default: QUOTATION_45K.md)
 
-Usage:  python3 quotation/build_pdf.py [file.md]   (default: QUOTATION.md)
-A line "<!-- pagebreak -->" forces a new page.
+Markdown subset: #/##/### headings, paragraphs, "- " bullets, "1. " numbered
+lists, pipe tables (a table whose header cells are all empty is a key/value
+table; a row whose first cell is empty is a group heading row), **bold**,
+`code`, and these comment lines:
+  <!-- letterhead -->  print the company letterhead here
+  <!-- pagebreak -->   start a new page
+
+If the file has page breaks, every page is a fixed A4 box with its own footer
+("Page n of N"). If any page's content does not fit, the build fails instead
+of silently cutting text.
 """
 import html
 import re
@@ -16,63 +21,76 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / (sys.argv[1] if len(sys.argv) > 1 else "QUOTATION.md")
+SRC = HERE / (sys.argv[1] if len(sys.argv) > 1 else "QUOTATION_45K.md")
 OUT_HTML = SRC.with_suffix(".html")
 OUT_PDF = SRC.with_suffix(".pdf")
-LOGO = HERE / "logo-mark.svg"
+LOGO = HERE / "logo-gray.png"
+
+COMPANY = "TATTVA TECH SOLUTIONS"
+ADDRESS = "Tansen Nagar, Gwalior, Madhya Pradesh"
+CONTACT = "Phone: +91 91311 95754 &nbsp;|&nbsp; Website: tattvatechsolutions.in"
 
 CSS = """
-@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+@page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
-body { font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif; font-size: 9.6pt;
-       color: #1d2b33; line-height: 1.45; margin: 0; }
-.brandbar { border-bottom: 3px solid #1f45ec; padding-bottom: 6px; margin-bottom: 10px;
-            display: flex; justify-content: space-between; align-items: flex-end; }
-.brandbar .co { display: flex; align-items: center; gap: 8px; }
-.brandbar img { height: 30px; }
-.brandbar .name { font-size: 13pt; font-weight: 700; color: #141c4d; letter-spacing: .01em; }
-.brandbar .addr { font-size: 7.6pt; color: #5b6b73; }
-.brandbar .q { text-align: right; }
-.brandbar .q .t { font-size: 11pt; letter-spacing: .14em; color: #1f45ec; font-weight: 700; }
-.brandbar .q .n { font-size: 8pt; color: #5b6b73; }
-h1 { font-size: 17pt; color: #141c4d; margin: 4px 0 10px; line-height: 1.2; }
-h2 { font-size: 12.5pt; color: #141c4d; margin: 16px 0 6px; padding-bottom: 3px;
-     border-bottom: 1px solid #dbe6ff; page-break-after: avoid; }
-h3 { font-size: 10.5pt; color: #1935cf; margin: 10px 0 4px; page-break-after: avoid; }
-p { margin: 4px 0 6px; }
-ul, ol { margin: 4px 0 6px; padding-left: 18px; }
-li { margin: 2px 0; }
-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.8pt;
-        page-break-inside: auto; }
-tr { page-break-inside: avoid; }
-th { background: #141c4d; color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
-td { border: 1px solid #d9e1f2; padding: 4px 6px; vertical-align: top; }
-tr:nth-child(even) td { background: #f5f8ff; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Times New Roman', 'Liberation Serif', Times, serif; color: #000;
+       font-size: 9.8pt; line-height: 1.26; }
+.page { width: 210mm; height: 297mm; padding: 11mm 15mm 16mm 15mm; position: relative;
+        page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.flow { padding: 14mm 16mm; }
+.pfoot { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; border-top: 0.6pt solid #000;
+         padding-top: 2mm; font-size: 8.5pt; display: flex; justify-content: space-between; }
+.runhead { display: flex; justify-content: space-between; font-size: 8.5pt;
+           border-bottom: 0.6pt solid #000; padding-bottom: 1.5mm; margin-bottom: 4mm; }
+.lh { display: grid; grid-template-columns: 18mm 1fr 18mm; align-items: center; }
+.lh img { width: 15mm; height: 15mm; }
+.lh .c { text-align: center; }
+.lh .n { font-size: 19pt; font-weight: 700; letter-spacing: 1.5pt; }
+.lh .a { font-size: 9.5pt; margin-top: 1mm; }
+.lhrule { border-top: 1.6pt solid #000; border-bottom: 0.6pt solid #000; height: 2.2pt; margin: 2.5mm 0 4mm; }
+h1 { text-align: center; font-size: 14pt; letter-spacing: 3pt; margin: 0 0 3mm;
+     text-decoration: underline; text-underline-offset: 3pt; }
+h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .4pt; margin: 2.2mm 0 0.9mm;
+     page-break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 3mm 0 1mm; }
+p { margin: 1mm 0 1.6mm; text-align: justify; }
+ul, ol { margin: 1mm 0 1.6mm; padding-left: 6mm; }
+li { margin: 0.6mm 0; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 1.2mm 0 2mm; font-size: 9.2pt; }
+th, td { border: 0.6pt solid #000; padding: 0.8mm 1.6mm; vertical-align: top; text-align: left; }
+th { background: #e6e6e6; font-weight: 700; }
+td.num, th.num { width: 9mm; text-align: center; }
+td.amt, th.amt { text-align: right; white-space: nowrap; }
+td.ref, th.ref { width: 19mm; white-space: nowrap; }
+tr.grp td { background: #f0f0f0; font-weight: 700; }
 table.kv th { display: none; }
-table.kv td:first-child { width: 28%; font-weight: 600; background: #eef4ff; }
-code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #eef3f4;
-       padding: 0 3px; border-radius: 2px; }
-hr { border: 0; border-top: 1px solid #e3ecee; margin: 10px 0; }
-strong { color: #141c4d; }
-.note { font-size: 8pt; color: #5b6b73; }
+table.kv td:first-child { width: 30mm; font-weight: 700; background: #f0f0f0; }
+table.sign td { height: 10mm; vertical-align: bottom; width: 50%; }
+table.sign th { width: 50%; }
+code { font-family: 'Liberation Mono', 'Courier New', monospace; font-size: 8.8pt; }
+.overflow-flag { position: absolute; top: 0; left: 0; font: 30pt sans-serif; color: red; }
 """
 
-
-COMPACT_CSS = """
-@page { size: A4; margin: 10mm 12mm 10mm 12mm; }
-body { font-size: 8.4pt; line-height: 1.32; }
-h1 { font-size: 14pt; margin: 2px 0 6px; }
-h2 { font-size: 10.6pt; margin: 8px 0 4px; padding-bottom: 2px; }
-p { margin: 2px 0 4px; }
-ol, ul { margin: 2px 0 4px; } li { margin: 1px 0; }
-table { margin: 3px 0 6px; font-size: 8pt; }
-th, td { padding: 2.5px 5px; }
-.brandbar { margin-bottom: 6px; padding-bottom: 4px; }
+OVERFLOW_JS = """
+<script>
+document.querySelectorAll('.page').forEach((p, i) => {
+  const body = p.querySelector('.pbody');
+  const limit = p.clientHeight - parseFloat(getComputedStyle(p).paddingBottom);
+  const bottom = body.offsetTop + body.scrollHeight;
+  if (bottom > limit) {
+    const d = document.createElement('div');
+    d.className = 'overflow-flag';
+    d.textContent = 'OVERFLOW_PAGE_' + (i + 1) + '_by_' + Math.round(bottom - limit) + 'px_of_' + Math.round(limit);
+    p.appendChild(d);
+  }
+});
+</script>
 """
 
 
 def inline(text: str) -> str:
-    """Escape HTML, then apply **bold** and `code`."""
     t = html.escape(text, quote=False)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
@@ -80,104 +98,121 @@ def inline(text: str) -> str:
 
 
 def split_row(line: str) -> list[str]:
-    cells = line.strip().strip("|").split("|")
-    return [c.strip() for c in cells]
+    return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
-def convert(md: str) -> str:
+AMOUNT = re.compile(r"^\**₹[\d,]+")
+
+
+def table_html(rows: list[str]) -> str:
+    header = split_row(rows[0])
+    body = [split_row(r) for r in rows[2:]]
+    kv = all(h == "" for h in header)
+    sign = bool(header) and header[0].startswith("For ")
+    cls = "kv" if kv else ("sign" if sign else "")
+    numcol = header[0] in ("No.", "Week", "#")
+    amtcol = [i for i, h in enumerate(header) if h in ("Amount",)]
+    refcol = [i for i, h in enumerate(header) if h.startswith("PRD ref")]
+    out = [f'<table class="{cls}"><thead><tr>']
+    for i, h in enumerate(header):
+        c = "num" if (i == 0 and numcol) else ("amt" if i in amtcol else ("ref" if i in refcol else ""))
+        out.append(f'<th class="{c}">{inline(h)}</th>')
+    out.append("</tr></thead><tbody>")
+    for r in body:
+        if not kv and r and r[0] == "" and any(r[1:]):
+            text = " ".join(x for x in r[1:] if x)
+            out.append(f'<tr class="grp"><td colspan="{len(header)}">{inline(text)}</td></tr>')
+            continue
+        out.append("<tr>")
+        for i, c in enumerate(r):
+            k = "num" if (i == 0 and numcol) else ("amt" if i in amtcol else ("ref" if i in refcol else ""))
+            out.append(f'<td class="{k}">{inline(c)}</td>')
+        out.append("</tr>")
+    out.append("</tbody></table>")
+    return "".join(out)
+
+
+def letterhead() -> str:
+    return (f'<div class="lh"><img src="{LOGO.as_uri()}" alt=""><div class="c">'
+            f'<div class="n">{COMPANY}</div><div class="a">{ADDRESS}</div>'
+            f'<div class="a">{CONTACT}</div></div><div></div></div><div class="lhrule"></div>')
+
+
+def convert(md: str) -> list[str]:
+    """Return a list of page bodies (HTML)."""
+    pages: list[list[str]] = [[]]
+    out = pages[0]
     lines = md.splitlines()
-    out: list[str] = []
-    i = 0
     para: list[str] = []
+    i = 0
 
-    def flush_para():
+    def flush():
         if para:
-            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            out.append("<p>" + "<br>".join(inline(x) for x in para) + "</p>")
             para.clear()
 
     while i < len(lines):
-        line = lines[i]
-        s = line.strip()
+        s = lines[i].strip()
         if not s:
-            flush_para()
-            i += 1
-            continue
+            flush(); i += 1; continue
         if s.startswith("<!--"):
-            flush_para()
+            flush()
             if "pagebreak" in s:
-                out.append('<div style="page-break-after:always"></div>')
-            i += 1
-            continue
+                pages.append([]); out = pages[-1]
+            elif "letterhead" in s:
+                out.append(letterhead())
+            i += 1; continue
         if s == "---":
-            flush_para()
-            out.append("<hr>")
-            i += 1
-            continue
+            flush(); i += 1; continue
         m = re.match(r"^(#{1,3})\s+(.*)$", s)
         if m:
-            flush_para()
-            level = len(m.group(1))
-            out.append(f"<h{level}>{inline(m.group(2))}</h{level}>")
-            i += 1
-            continue
+            flush(); n = len(m.group(1))
+            out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); i += 1; continue
         if s.startswith("|"):
-            flush_para()
-            rows = []
+            flush(); rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
-                rows.append(lines[i])
-                i += 1
-            header = split_row(rows[0])
-            body = [split_row(r) for r in rows[2:]]  # rows[1] is the --- separator
-            kv = all(h == "" for h in header)  # key/value table with empty header
-            cls = ' class="kv"' if kv else ""
-            h = [f"<table{cls}><thead><tr>"]
-            h += [f"<th>{inline(c)}</th>" for c in header]
-            h.append("</tr></thead><tbody>")
-            for r in body:
-                h.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>")
-            h.append("</tbody></table>")
-            out.append("".join(h))
-            continue
+                rows.append(lines[i]); i += 1
+            out.append(table_html(rows)); continue
         if re.match(r"^(- |\d+\. )", s):
-            flush_para()
-            ordered = bool(re.match(r"^\d+\. ", s))
-            tag = "ol" if ordered else "ul"
-            items = []
+            flush(); tag = "ol" if re.match(r"^\d+\. ", s) else "ul"; items = []
             while i < len(lines) and re.match(r"^\s*(- |\d+\. )", lines[i]):
-                items.append(re.sub(r"^\s*(- |\d+\. )", "", lines[i]))
-                i += 1
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
-            continue
-        para.append(s)
-        i += 1
-    flush_para()
-    return "\n".join(out)
+                items.append(re.sub(r"^\s*(- |\d+\. )", "", lines[i])); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
+        para.append(s); i += 1
+    flush()
+    return ["\n".join(p) for p in pages]
 
 
 def main() -> int:
     md = SRC.read_text(encoding="utf-8")
-    first = next((l for l in md.splitlines() if l.startswith("| **Quotation no.**")), "")
-    qno = first.split("|")[2].strip() if first else "Quotation"
-    body = convert(md)
-    doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Quotation {qno} — Nirvana Care Digital Eye Screening Report System</title>
-<style>{CSS}{COMPACT_CSS if "<!-- compact -->" in md else ""}</style></head><body>
-<div class="brandbar"><div class="co"><img src="{LOGO.as_uri()}" alt="">
-<div><div class="name">Tattva Tech Solutions</div>
-<div class="addr">Tansen Nagar, Gwalior, Madhya Pradesh · +91 91311 95754 · tattvatechsolutions.in</div></div></div>
-<div class="q"><div class="t">QUOTATION</div><div class="n">{qno} · Confidential</div></div></div>
-{body}
-</body></html>"""
+    qline = next((l for l in md.splitlines() if l.lower().startswith("| **quotation no.**")), "")
+    qno = qline.split("|")[2].strip() if qline else ""
+    pages = convert(md)
+    foot_left = f"Tattva Tech Solutions &nbsp;|&nbsp; Quotation No. {qno}"
+    if len(pages) > 1:
+        n = len(pages)
+        parts = []
+        for k, body in enumerate(pages, 1):
+            head = "" if k == 1 else f'<div class="runhead"><span>Tattva Tech Solutions</span><span>Quotation No. {qno}</span></div>'
+            parts.append(f'<section class="page">{head}<div class="pbody">{body}</div>'
+                         f'<div class="pfoot"><span>{foot_left}</span><span>Page {k} of {n}</span></div></section>')
+        content = "\n".join(parts) + OVERFLOW_JS
+    else:
+        content = f'<div class="flow">{pages[0]}</div>'
+    doc = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+           f'<title>Quotation {qno} — Tattva Tech Solutions</title><style>{CSS}</style></head>'
+           f'<body>{content}</body></html>')
     OUT_HTML.write_text(doc, encoding="utf-8")
-    cmd = [
-        "google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox",
-        "--no-pdf-header-footer", f"--print-to-pdf={OUT_PDF}", OUT_HTML.as_uri(),
-    ]
+    cmd = ["google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
+           "--virtual-time-budget=3000", f"--print-to-pdf={OUT_PDF}", OUT_HTML.as_uri()]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not OUT_PDF.exists():
-        print(r.stderr[-2000:], file=sys.stderr)
-        return 1
-    print(f"wrote {OUT_PDF} ({OUT_PDF.stat().st_size} bytes)")
+        print(r.stderr[-2000:], file=sys.stderr); return 1
+    text = subprocess.run(["pdftotext", str(OUT_PDF), "-"], capture_output=True, text=True).stdout
+    bad = re.findall(r"OVERFLOW_PAGE_\S+", text)
+    if bad:
+        print("ERROR: content does not fit on:", ", ".join(bad), file=sys.stderr); return 2
+    print(f"wrote {OUT_PDF} ({OUT_PDF.stat().st_size} bytes, {len(pages)} page section(s))")
     return 0
 
 

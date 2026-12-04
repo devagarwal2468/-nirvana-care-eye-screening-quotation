@@ -1,3 +1,5 @@
+> **Update 4 Dec 2026 (after this review):** the client shared the Forus sample report, so the "sample not received" note and the related question were removed and the content was updated from the real report (digital PDF with text; PD field present but empty; AXIS printed as "0" when CYL is 0.00; handwritten registration number with the signature; DD/MM/YYYY date). Advance changed to ₹3,999 (₹3,999 + ₹20,000 + ₹21,001 = ₹45,000). Design changed to formal black-and-white (Times New Roman). Language simplified further. The sample itself is kept out of this repository because it contains a real patient's data.
+
 # Review notes — QUOTATION_45K.md (₹45,000 fixed price, MVP Phase 1)
 
 Reviewer: senior review pass, 4 December 2026. Sources: PRD v1.0 (`source/PRD_v1.txt`), `research/00`–`04`, `VERIFICATION.md`, earlier `QUOTATION.md`.

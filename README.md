@@ -5,7 +5,7 @@ Quotation, research and delivery plan for the **Nirvana Care Digital Eye Screeni
 ## Start here
 | File | What it is |
 |---|---|
-| **[`quotation/QUOTATION_45K.pdf`](quotation/QUOTATION_45K.pdf)** | **Current offer: ₹45,000 fixed, 3 pages** (page 3 = all questions for the client) |
+| **[`quotation/QUOTATION_45K.pdf`](quotation/QUOTATION_45K.pdf)** | **Current offer: ₹45,000 fixed (advance ₹3,999), 3 pages, formal black-and-white** (page 3 = all questions for the client) |
 | [`quotation/QUOTATION_45K.docx`](quotation/QUOTATION_45K.docx) | Same, editable in Word |
 | [`quotation/REVIEW_NOTES_45K.md`](quotation/REVIEW_NOTES_45K.md) | Opus review: every change, evidence, open concerns |
 | [`quotation/QUOTATION.pdf`](quotation/QUOTATION.pdf) / [`.docx`](quotation/QUOTATION.docx) | Earlier full quotation with 3 options (8 pages) |
@@ -40,5 +40,5 @@ node tools/build_docx.js quotation/QUOTATION_45K.md     # Word
 
 ## Notes
 - Vendor: Tattva Tech Solutions (details from tattvatechsolutions.in). GSTIN still to be filled.
-- The client's PRD itself is not in this repository (it belongs to the client).
+- The client's PRD and the Forus sample report are not in this repository (client documents; the sample contains a real patient's data).
 - `DECISIONS.md` and `WORK_LOG.md` record decisions and work done.
