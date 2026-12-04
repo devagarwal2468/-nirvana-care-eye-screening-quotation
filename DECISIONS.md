@@ -7,3 +7,4 @@
 - D5 (2026-12-03): Hosting AWS Mumbai in client's own account; AI via Bedrock India profile (India-resident) recommended; OCR Textract Mumbai. Running cost pass-through, ≈ ₹8–16k/month at ≤2,000 reports.
 - D6 (2026-12-03): AMC ₹12k / ₹20k per month; CR ₹1,500/h; new format after go-live ₹35,000; payment 30/30/30/10; validity 30 days; IP on full payment.
 - D7 (2026-12-03): QUOTATION.md = single source; quotation/build_pdf.py renders the PDF via headless Chrome.
+- D8 (2026-12-04): Vision LLM instead of OCR costs ₹0.10–0.15/report (Haiku 5.5 / gpt-6-luna) to ₹2–3/report (Sonnet 5.5 / gpt-6.1-sol); Opus ₹4–6 not needed. Recommended: digital = template + Haiku check; scans = Sonnet + Haiku vision double read. Quotation running-cost range (₹8–16k/month at 2k reports) still holds. See research/04.

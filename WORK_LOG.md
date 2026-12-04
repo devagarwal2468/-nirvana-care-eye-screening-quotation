@@ -9,3 +9,6 @@
 - Lead checks: Claude prices ✅, DPDP dates ✅ (PIB), CDSCO exclusion ✅ (primary PDF), GST ⚠️ secondary only, Textract ⚠️ — see VERIFICATION.md.
 - Wrote quotation/QUOTATION.md (15 sections) + build_pdf.py → QUOTATION.pdf (8 pages, visually checked p1 and p4).
 - Repo pushed to github.com/devagarwal2468/-nirvana-care-eye-screening-quotation (public).
+
+## 2026-12-04
+- Owner asked the cost of Claude/ChatGPT API instead of OCR → research/04_llm_vs_ocr_cost.md (computed from verified Claude prices; OpenAI prices = agent claim).

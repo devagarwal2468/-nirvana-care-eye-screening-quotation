@@ -26,6 +26,7 @@ Running costs at actual cost: about ₹8,000–16,000/month up to 2,000 reports/
 | [`research/01_technical_and_running_costs.md`](research/01_technical_and_running_costs.md) | Extraction design, OCR/AI/hosting prices in INR, data residency, risks |
 | [`research/02_compliance_india.md`](research/02_compliance_india.md) | DPDP Act/Rules 2025, SPDI 2011, CERT-In, CDSCO software guidance, ABDM, contracts |
 | [`research/03_india_pricing_market.md`](research/03_india_pricing_market.md) | Indian rates, comparable projects, GST/TDS, commercial norms, price tiers |
+| [`research/04_llm_vs_ocr_cost.md`](research/04_llm_vs_ocr_cost.md) | Cost of using Claude/ChatGPT vision API instead of an OCR model |
 
 ## Rebuild the PDF
 ```
