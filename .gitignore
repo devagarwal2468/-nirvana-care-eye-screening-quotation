@@ -1,4 +1,5 @@
 source/
 *.tmp
 .DS_Store
-quotation/QUOTATION.html
+quotation/*.html
+tools/node_modules/

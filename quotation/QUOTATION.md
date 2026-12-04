@@ -6,7 +6,7 @@
 | **Date** | 3 December 2026 |
 | **Valid until** | 2 January 2027 (30 days) |
 | **Prepared for** | Nirvana Care — Product & Engineering Team |
-| **Prepared by** | [Vendor company name] · [Address] · GSTIN [__________] · [Contact name, phone, email] |
+| **Prepared by** | Tattva Tech Solutions · Tansen Nagar, Gwalior, Madhya Pradesh · +91 91311 95754 · tattvatechsolutions.in · GSTIN: [to be filled] |
 | **Reference** | Nirvana Care PRD "Digital Eye Screening Report Generation System", v1.0, 3 Dec 2026 |
 
 All prices are in Indian Rupees (INR) and **exclude GST at 18%**. TDS is deducted by the client as applicable.
@@ -263,7 +263,7 @@ Screening results are health data. This is how the build handles Indian rules (d
 
 ## 15. Acceptance
 
-| For Nirvana Care | For [Vendor company name] |
+| For Nirvana Care | For Tattva Tech Solutions |
 |---|---|
 | Name: | Name: |
 | Designation: | Designation: |
