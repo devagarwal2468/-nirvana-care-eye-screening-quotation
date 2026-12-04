@@ -16,3 +16,4 @@
 - Sample report reviewed; QUOTATION_45K rewritten (simple English, sample findings, ₹3,999 advance); formal design for PDF + DOCX; all 3 PDF pages checked visually; overflow check passes; DOCX schema-valid (not rendered — no LibreOffice). Patient-data scan of repo: clean.
 - Time plan changed to 4 weeks with timing note; PDF 3 pages (page 2 checked visually), DOCX schema-valid.
 - Questions reduced to 7 with answer boxes; PDF 3 pages (page 3 checked), DOCX valid.
+- Deep PRD-coverage check: LEAD_CHECK_PRD.md + AUDIT_PRD_COVERAGE.md; quotation updated, 3 pages (all checked visually), DOCX valid, no patient data in repo.
