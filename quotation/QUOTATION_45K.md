@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Quotation No.** | NC-Q-2026-002 |
+| **Quotation No.** | NC-Q-2026-001 |
 | **Date** | 4 December 2026 (valid till 3 January 2027) |
 | **To** | Nirvana Care — Product and Engineering Team |
 | **From** | Tattva Tech Solutions, Gwalior · GSTIN: |

@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Quotation no.** | NC-Q-2026-001 |
+| **Quotation no.** | Draft — not sent |
 | **Date** | 3 December 2026 |
 | **Valid until** | 2 January 2027 (30 days) |
 | **Prepared for** | Nirvana Care — Product & Engineering Team |
