@@ -5,15 +5,15 @@ Quotation, research and delivery plan for the **Nirvana Care Digital Eye Screeni
 ## Start here
 | File | What it is |
 |---|---|
-| **[`quotation/QUOTATION_45K.pdf`](quotation/QUOTATION_45K.pdf)** | **Current offer: ₹45,000 fixed (advance ₹3,999), 3 pages, formal black-and-white** (page 3 = 5 important questions with answer boxes) |
-| [`quotation/QUOTATION_45K.docx`](quotation/QUOTATION_45K.docx) | Same, editable in Word |
-| [`quotation/REVIEW_NOTES_45K.md`](quotation/REVIEW_NOTES_45K.md) | Opus review: every change, evidence, open concerns |
+| **[`quotation/QUOTATION_40K.pdf`](quotation/QUOTATION_40K.pdf)** | **Current offer: ₹40,000 fixed (₹3,999 advance / ₹18,000 after week-2 demo / ₹18,001 at go-live), 3 pages, formal black-and-white** (page 3 = 5 important questions with answer boxes) |
+| [`quotation/QUOTATION_40K.docx`](quotation/QUOTATION_40K.docx) | Same, editable in Word |
+| [`quotation/REVIEW_NOTES_45K.md`](quotation/REVIEW_NOTES_45K.md) | Opus review of the earlier ₹45,000 version: every change, evidence, open concerns |
 | [`quotation/QUOTATION.pdf`](quotation/QUOTATION.pdf) / [`.docx`](quotation/QUOTATION.docx) | Earlier full quotation with 3 options (8 pages) |
 | [`quotation/QUOTATION.md`](quotation/QUOTATION.md) | Same quotation in Markdown (the source the PDF is built from) |
 | [`docs/02_requirement_traceability.md`](docs/02_requirement_traceability.md) | Every PRD requirement → how we build it → how we test it |
 | [`VERIFICATION.md`](VERIFICATION.md) | Which facts were independently checked and which still need a CA/lawyer |
 
-## Earlier 3-option pricing (excl. 18% GST) — superseded by the ₹45,000 offer
+## Earlier 3-option pricing (excl. 18% GST) — superseded by the ₹40,000 offer
 | Option | Price | Timeline |
 |---|---|---|
 | A. Essential | ₹4,95,000 | 6 weeks |
@@ -33,9 +33,9 @@ Running costs at actual cost: about ₹8,000–16,000/month up to 2,000 reports/
 
 ## Rebuild the PDF / Word files
 ```
-python3 quotation/build_pdf.py QUOTATION_45K.md        # PDF, needs google-chrome
+python3 quotation/build_pdf.py QUOTATION_40K.md        # PDF, needs google-chrome
 cd tools && npm install && cd ..                        # once
-node tools/build_docx.js quotation/QUOTATION_45K.md     # Word
+node tools/build_docx.js quotation/QUOTATION_40K.md     # Word
 ```
 
 ## Notes

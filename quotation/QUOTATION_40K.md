@@ -13,7 +13,7 @@
 
 | Item | Amount |
 |---|---|
-| **Complete first version (all "Must have" items in PRD section 12) for the Forus Health report format — design, build, testing, setup on the internet and handover** | **₹45,000 (fixed)** |
+| **Complete first version (all "Must have" items in PRD section 12) for the Forus Health report format — design, build, testing, setup on the internet and handover** | **₹40,000 (fixed)** |
 | Monthly running costs (section 6) | Paid separately by Nirvana Care |
 
 ## 2. What we will make for you
@@ -58,9 +58,9 @@ As suggested in PRD section 9: Next.js, Python FastAPI, PostgreSQL, PyMuPDF, OCR
 | Stage | Amount |
 |---|---|
 | Advance, with the order | **₹3,999** |
-| After demo on your real reports (week 2) | **₹20,000** |
-| After testing is passed and system is live (week 4) | **₹21,001** |
-| **Total** | **₹45,000** |
+| After demo on your real reports (week 2) | **₹18,000** |
+| After testing is passed and system is live (week 4) | **₹18,001** |
+| **Total** | **₹40,000** |
 
 Due within 7 days of invoice; last payment due if testing is delayed from your side over 15 days. TDS as per law.
 
@@ -77,7 +77,7 @@ Keeping AI reading inside India costs about 10% more. Estimates from public pric
 - **Support after that (optional):** ₹4,000 per month — server watch, updates, backup checks, up to 4 hours of fixes.
 - **Extra and new work:** any work not written in this quotation — for example a new report format, new features, or changes needed because of new laws — will be charged separately. We will share the cost first and start only after your written approval.
 
-## 8. Not included in ₹45,000 (can be quoted separately)
+## 8. Not included in ₹40,000 (can be quoted separately)
 
 **PRD Phase 2 and 3 items:** bulk upload, WhatsApp/email and secure sharing links, HR/EHS dashboard, health trend charts, full-body and lab reports. **Also not included:** many employees in one PDF; employee login; other report formats; handwritten reports or photos; other languages; mobile app; extra DPDP privacy features (consent records, request tracking, auto-delete); two-step login; uptime guarantee; security audit; ABDM/ABHA link. Employee consent, data-keeping rules, legal documents and DPDP legal review stay with Nirvana Care.
 

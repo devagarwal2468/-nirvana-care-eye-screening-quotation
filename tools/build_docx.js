@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build an editable, formal (black and white) Word file from a quotation Markdown file.
-// Usage: node tools/build_docx.js quotation/QUOTATION_45K.md   -> quotation/QUOTATION_45K.docx
+// Usage: node tools/build_docx.js quotation/QUOTATION_40K.md   -> quotation/QUOTATION_45K.docx
 // Same Markdown subset as quotation/build_pdf.py: #/##/### headings, paragraphs, "- " bullets,
 // "1. " lists, pipe tables (empty header = key/value table; empty first cell = group row),
 // **bold**, `code`, "<!-- letterhead -->" (first-page letterhead), "<!-- pagebreak -->".
@@ -12,7 +12,7 @@ const {
   Header, Footer, PageNumber, HeadingLevel, TableLayoutType, VerticalAlign, UnderlineType,
 } = require("docx");
 
-const src = path.resolve(process.argv[2] || "quotation/QUOTATION_45K.md");
+const src = path.resolve(process.argv[2] || "quotation/QUOTATION_40K.md");
 const out = src.replace(/\.md$/, ".docx");
 const logoPath = path.join(path.dirname(src), "logo-gray.png");
 const md = fs.readFileSync(src, "utf8");

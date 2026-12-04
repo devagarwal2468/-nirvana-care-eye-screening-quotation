@@ -23,3 +23,5 @@ Applied: scanned copies in UAT/row 12/acceptance/question 5 (PRD §15) · one ru
 Not applied (decision): the audit suggested keeping a low-cost AI check on every digital PDF. PRD §9 says not to route every document through AI when deterministic extraction is enough, so digital PDFs are read without AI (two independent non-AI reads) and AI is used only for scanned copies; running cost for digital reports is therefore ₹0.
 Kept as internal design decisions for week 1 (not client questions): DD/MM date shown unambiguously, PD "mm" with no value → "Not recorded", AXIS "0" kept as printed, single pin-hole cell split into right/left, follow-up advice stays inside remarks, colour result text kept exactly.
 Price ₹45,000 and payments ₹3,999 / ₹20,000 / ₹21,001 unchanged (owner).
+
+> **Later (D17):** owner lowered the price to ₹40,000 (₹3,999 / ₹18,000 / ₹18,001); the quotation file is now `QUOTATION_40K.md`. Scope findings above are unchanged.

@@ -18,3 +18,4 @@
 - Questions reduced to 7 with answer boxes; PDF 3 pages (page 3 checked), DOCX valid.
 - Deep PRD-coverage check: LEAD_CHECK_PRD.md + AUDIT_PRD_COVERAGE.md; quotation updated, 3 pages (all checked visually), DOCX valid, no patient data in repo.
 - Extra-work line rewritten without amounts (D16); PDF 3 pages (page 2 checked visually), DOCX schema-valid.
+- Price changed to ₹40,000 (D17); files renamed to QUOTATION_40K.*; PDF 3 pages (pages 1–2 checked visually), no ₹45,000 left in PDF/DOCX, DOCX schema-valid.

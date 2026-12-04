@@ -16,3 +16,4 @@
 - D14 (2026-12-04): Deep PRD check (lead + independent Opus audit) → quotation corrected (see quotation/LEAD_CHECK_PRD.md); digital PDFs read without AI per PRD §9; questions now 5. Price/payments unchanged.
 - D15 (2026-12-04): Owner: remove all GST mentions from the ₹45,000 quotation (GSTIN line, GST row, payment note, running-cost heading). TDS line kept.
 - D16 (2026-12-04): Owner: remove the extra-work amounts (₹750/hour, ₹7,500 per new format). Section 7 now says only that extra and new work (new report format, new features, changes due to new laws) is charged separately, cost shared first, work starts after written approval.
+- D17 (2026-12-04): Owner: price lowered from ₹45,000 to **₹40,000** fixed. Advance ₹3,999 kept; ₹18,000 after week-2 demo; ₹18,001 at go-live (sum checked = ₹40,000). Scope, timeline and terms unchanged. Files renamed QUOTATION_45K.* → QUOTATION_40K.*.

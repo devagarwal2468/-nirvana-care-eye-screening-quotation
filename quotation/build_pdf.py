@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a formal (black and white) quotation PDF from a Markdown file.
 
-Usage:  python3 quotation/build_pdf.py [file.md]   (default: QUOTATION_45K.md)
+Usage:  python3 quotation/build_pdf.py [file.md]   (default: QUOTATION_40K.md)
 
 Markdown subset: #/##/### headings, paragraphs, "- " bullets, "1. " numbered
 lists, pipe tables (a table whose header cells are all empty is a key/value
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / (sys.argv[1] if len(sys.argv) > 1 else "QUOTATION_45K.md")
+SRC = HERE / (sys.argv[1] if len(sys.argv) > 1 else "QUOTATION_40K.md")
 OUT_HTML = SRC.with_suffix(".html")
 OUT_PDF = SRC.with_suffix(".pdf")
 LOGO = HERE / "logo-gray.png"
