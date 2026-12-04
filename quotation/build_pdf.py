@@ -67,6 +67,9 @@ td.ref, th.ref { width: 19mm; white-space: nowrap; }
 tr.grp td { background: #f0f0f0; font-weight: 700; }
 table.kv th { display: none; }
 table.kv td:first-child { width: 30mm; font-weight: 700; background: #f0f0f0; }
+table.qa td { height: 22mm; }
+table.qa th:nth-child(4), table.qa td:nth-child(4) { width: 52mm; }
+table.qa th:nth-child(3), table.qa td:nth-child(3) { width: 42mm; }
 table.sign td { height: 10mm; vertical-align: bottom; width: 50%; }
 table.sign th { width: 50%; }
 code { font-family: 'Liberation Mono', 'Courier New', monospace; font-size: 8.8pt; }
@@ -109,7 +112,7 @@ def table_html(rows: list[str]) -> str:
     body = [split_row(r) for r in rows[2:]]
     kv = all(h == "" for h in header)
     sign = bool(header) and header[0].startswith("For ")
-    cls = "kv" if kv else ("sign" if sign else "")
+    cls = "kv" if kv else ("sign" if sign else ("qa" if "Your answer" in header else ""))
     numcol = header[0] in ("No.", "Week", "#")
     amtcol = [i for i, h in enumerate(header) if h in ("Amount",)]
     refcol = [i for i, h in enumerate(header) if h.startswith("PRD ref")]

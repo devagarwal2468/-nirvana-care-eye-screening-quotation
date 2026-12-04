@@ -48,7 +48,9 @@ function makeTable(rows) {
   const amt = header.map((h) => h === "Amount");
   const ref = header.map((h) => h.startsWith("PRD ref"));
   // widths: fixed small columns, rest by content length
-  const fixed = header.map((h, i) => (i === 0 && numcol ? 620 : ref[i] ? 1150 : amt[i] ? 2300 : kv && i === 0 ? 1900 : 0));
+  const qa = header.includes("Your answer");
+  const fixed = header.map((h, i) => (i === 0 && numcol ? 620 : ref[i] ? 1150 : amt[i] ? 2300 : kv && i === 0 ? 1900
+    : h === "Your answer" ? 2950 : h === "Why we need it" ? 2400 : sign && header.length === 2 && i === 1 ? 2600 : 0));
   const free = CONTENT_W - fixed.reduce((a, b) => a + b, 0);
   const lens = header.map((_, i) => (fixed[i] ? 0 : Math.min(70, Math.max(8, ...[header, ...body].map((r) => (r[i] || "").replace(/\*\*|`/g, "").length)))));
   const lsum = lens.reduce((a, b) => a + b, 0) || 1;
@@ -75,7 +77,7 @@ function makeTable(rows) {
       trs.push(new TableRow({ cantSplit: true, children: [cell(r.slice(1).filter(Boolean).join(" "), 0, { span: n, fill: SOFT, bold: true })] }));
       continue;
     }
-    trs.push(new TableRow({ cantSplit: true, children: header.map((_, i) => cell(r[i] || "", i, { fill: kv && i === 0 ? SOFT : undefined, bold: kv && i === 0 })) }));
+    trs.push(new TableRow({ cantSplit: true, height: qa ? { value: 1150, rule: "atLeast" } : undefined, children: header.map((_, i) => cell(r[i] || "", i, { fill: kv && i === 0 ? SOFT : undefined, bold: kv && i === 0 })) }));
   }
   return new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: widths, layout: TableLayoutType.FIXED, rows: trs });
 }

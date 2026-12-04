@@ -98,39 +98,20 @@ Source code becomes Nirvana Care's after full payment. NDA and data protection a
 
 <!-- pagebreak -->
 
-## 11. Questions for Nirvana Care (please reply before work starts)
+## 11. Important questions for Nirvana Care
 
-| No. | Question | PRD ref. |
-|---|---|---|
-| | **A. Report format and volume** | |
-| 1 | Is the shared Forus report exactly as received from Forus, or was it saved again on a computer? Please send the original files for testing. | §3, §18 |
-| 2 | Do all Forus reports use this same layout, for every camp and every machine? | §3, §16 |
-| 3 | Other than Forus Health, which screening partners will send reports in the next 6 months? This price covers the Forus format only. | §2, §16 |
-| 4 | About how many reports will be scanned paper copies instead of digital PDFs? | FR-02 |
-| 5 | Can Forus send the same data as an Excel/CSV file or through a data link (API)? This would avoid almost all reading errors. | §9, §16 |
-| 6 | Will any PDF have more than one employee (for example, a full camp in one file)? This version handles one employee per PDF. | §12 |
-| 7 | How many reports do you expect per month now, and after 12 months? | §11 |
-| | **B. Values and report content** | |
-| 8 | The date on the sample is 01/04/2026. Please confirm the format is day/month/year (1 April 2026). | FR-03 |
-| 9 | When CYL is 0.00, Forus prints AXIS as "0". Should our report show "0" exactly as printed, or a dash? | §3, §14 |
-| 10 | PD is empty on the sample ("PD : mm"). Is it filled in other reports? Should we show it when present? | §14 |
-| 11 | Your report should show the employee's company, but the Forus report does not have it. Will the admin select the company at upload? | §8 |
-| 12 | The signature on the sample also has a handwritten registration number. May we show the signature image and number, or only "Signed original on file"? Do you have Forus's written OK? | §8 |
-| 13 | Must Forus's name or logo appear on the report? Who will write the disclaimer text? | §8 |
-| 14 | Should the line "This spectacle prescription is valid ... three months" be shown word for word? For empty values: "Not recorded" or blank? | §3, §8 |
-| 15 | Is an English report enough, or do you also need Hindi? | §1 |
-| | **C. Checking and accuracy** | |
-| 16 | Who will check and approve reports — admin staff or a qualified optometrist? | §5, FR-04 |
-| 17 | Must the approver be a different person from the uploader? How many users will need login? | FR-01 |
-| 18 | To measure the 95% target, can you give 20+ real reports with the correct values typed in, and keep 10 aside for final testing? | §4, §15 |
-| 19 | If the employee ID on a report is missing or does not match your list, should the admin select the employee by hand? | FR-08 |
-| | **D. Privacy and data** | |
-| 20 | Who takes the employee's consent at the camp, and how? Should the system keep a copy? | §11 |
-| 21 | Under India's data protection law (DPDP), who decides how this data is used — Nirvana Care, the employer company, or both? | §11 |
-| 22 | Should HR ever see one employee's report, or only group summaries? If yes, how will the employee's permission be recorded? | §2, §5 |
-| 23 | How long should reports be kept, and who can approve deletion? | §11 |
-| 24 | Must all data, including AI reading, stay inside India, as per your client contracts? | §9, §11 |
-| 25 | The main DPDP duties start around 13 May 2027. Should the privacy features in section 8 be added now or in Phase 2? | §11 |
-| | **E. Go-live** | |
-| 26 | Is there a fixed go-live date or first camp we should plan for? Who on your side gives final approval? | §13 |
-| 27 | Which cloud account and website address (sub-domain) should we use? | §9, §18 |
+We need answers to only these questions before we start. Each one changes how we build the system. Please write your answer in the space given, or reply by email.
+
+| No. | Question | Why we need it | Your answer |
+|---|---|---|---|
+| 1 | Do all Forus reports use the same layout as the sample you shared, for every camp and every machine? | The system reads the report using this layout. | |
+| 2 | Will any partner other than Forus Health send reports in this first version? | This price covers the Forus format only. | |
+| 3 | Will any PDF have more than one employee (for example, a full camp in one file)? | This version reads one employee per PDF. | |
+| 4 | May we show the optometrist's signature, registration number and the Forus name/logo on the Nirvana Care report? Do you have Forus's written permission? | Needed to finalise the report design (PRD section 8). | |
+| 5 | Must all data, including the AI reading of reports, stay inside India? | This decides which AI service we use. | |
+| 6 | Will the cloud (AWS) account be opened in Nirvana Care's name? Which website address (sub-domain) should the system use? | Needed to put the system live. | |
+| 7 | Can you share 20 real Forus reports in week 1, with the correct values typed out? | Needed to test reading accuracy (PRD sections 14 and 15). | |
+
+| For Nirvana Care — answers given by | Date |
+|---|---|
+| Name, designation and signature: | |
