@@ -75,7 +75,7 @@ Keeping AI reading inside India costs about 10% more. Estimates from public pric
 
 - **30 days free bug fixing** after go-live for anything not working as written here.
 - **Support after that (optional):** ₹4,000 per month — server watch, updates, backup checks, up to 4 hours of fixes.
-- **Extra work:** ₹750 per hour, after written approval. New one-page report format like Forus: ₹7,500 each. Changes due to new laws are extra work.
+- **Extra and new work:** any work not written in this quotation — for example a new report format, new features, or changes needed because of new laws — will be charged separately. We will share the cost first and start only after your written approval.
 
 ## 8. Not included in ₹45,000 (can be quoted separately)
 

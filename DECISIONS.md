@@ -15,3 +15,4 @@
 - D13 (2026-12-04): The ₹45,000 offer is the first quotation sent → number NC-Q-2026-001; old 3-option file marked 'Draft — not sent'.
 - D14 (2026-12-04): Deep PRD check (lead + independent Opus audit) → quotation corrected (see quotation/LEAD_CHECK_PRD.md); digital PDFs read without AI per PRD §9; questions now 5. Price/payments unchanged.
 - D15 (2026-12-04): Owner: remove all GST mentions from the ₹45,000 quotation (GSTIN line, GST row, payment note, running-cost heading). TDS line kept.
+- D16 (2026-12-04): Owner: remove the extra-work amounts (₹750/hour, ₹7,500 per new format). Section 7 now says only that extra and new work (new report format, new features, changes due to new laws) is charged separately, cost shared first, work starts after written approval.

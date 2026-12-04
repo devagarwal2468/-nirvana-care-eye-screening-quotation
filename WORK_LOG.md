@@ -17,3 +17,4 @@
 - Time plan changed to 4 weeks with timing note; PDF 3 pages (page 2 checked visually), DOCX schema-valid.
 - Questions reduced to 7 with answer boxes; PDF 3 pages (page 3 checked), DOCX valid.
 - Deep PRD-coverage check: LEAD_CHECK_PRD.md + AUDIT_PRD_COVERAGE.md; quotation updated, 3 pages (all checked visually), DOCX valid, no patient data in repo.
+- Extra-work line rewritten without amounts (D16); PDF 3 pages (page 2 checked visually), DOCX schema-valid.
