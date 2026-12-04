@@ -14,3 +14,4 @@
 - Owner asked the cost of Claude/ChatGPT API instead of OCR → research/04_llm_vs_ocr_cost.md (computed from verified Claude prices; OpenAI prices = agent claim).
 - Owner: 3-page ₹45,000 quotation, plain English, Tattva Tech branding, DOCX too, Opus for content. Done: QUOTATION_45K.md/.pdf (3 pages, checked visually all 3) + .docx (schema-valid; not rendered — no LibreOffice on this machine). build_pdf.py: file arg, page breaks, compact mode, Tattva letterhead; tools/build_docx.js (docx npm). Full quote also rebranded + DOCX.
 - Sample report reviewed; QUOTATION_45K rewritten (simple English, sample findings, ₹3,999 advance); formal design for PDF + DOCX; all 3 PDF pages checked visually; overflow check passes; DOCX schema-valid (not rendered — no LibreOffice). Patient-data scan of repo: clean.
+- Time plan changed to 4 weeks with timing note; PDF 3 pages (page 2 checked visually), DOCX schema-valid.

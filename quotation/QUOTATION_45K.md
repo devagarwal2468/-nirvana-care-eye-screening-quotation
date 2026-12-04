@@ -44,26 +44,25 @@ A secure website for your team. Admin uploads the Forus eye report (PDF), the sy
 
 As suggested in PRD section 9: Next.js, Python FastAPI, PostgreSQL, PyMuPDF, OCR and AI (Claude) for scans, WeasyPrint.
 
-## 4. Time plan — 6 weeks
+## 4. Time plan — 1 month (4 weeks)
 
 | Week | Work | You will see |
 |---|---|---|
-| 1 | Study your reports, plan fields, design screens and report | Report design for approval |
-| 2 | Login, roles, upload, storage, PDF reading | Upload working |
-| 3 | Forus reading, scanned-copy reading, safety checks | Demo on your real reports |
-| 4 | Checking screen, Nirvana Care PDF, preview, download | Full system working |
-| 5 | Employee records, history, activity record, security, testing | Test results |
-| 6 | Testing with your team, fixes, go-live, training, handover | Live system |
+| 1 | Study your reports, plan fields, design screens and report; login, upload | Report design, upload working |
+| 2 | Forus reading, scanned-copy reading, safety checks | Demo on your real reports |
+| 3 | Checking screen, Nirvana Care PDF, preview, download, records, security | Full system working |
+| 4 | Testing with your team on 20+ reports, fixes, go-live, training, handover | Live system |
 
-Work starts after the advance and 20 sample reports; late inputs from your side move dates equally. **Acceptance:** your team tests 20+ real reports against the 10 critical checks (PRD section 14); accepted when no serious data error is left. Accuracy is reported against the 95% target (PRD section 4).
+**Note on timing:** this time plan is our best estimate. We will try to finish earlier — if the system is ready sooner, we will hand it over sooner. The month starts after the advance and 20 sample reports; if anything from your side comes late, dates move by the same days.
+**Acceptance:** your team tests 20+ real reports against the 10 critical checks (PRD section 14); accepted when no serious data error is left. Accuracy is reported against the 95% target (PRD section 4).
 
 ## 5. Payment
 
 | Stage | Amount |
 |---|---|
 | Advance, with the order | **₹3,999** |
-| After demo on your real reports (week 3) | **₹20,000** |
-| After testing is passed and system is live (week 6) | **₹21,001** |
+| After demo on your real reports (week 2) | **₹20,000** |
+| After testing is passed and system is live (week 4) | **₹21,001** |
 | **Total** | **₹45,000** |
 
 Due within 7 days of invoice; last payment due if testing is delayed from your side over 15 days. GST extra if applicable; TDS as per law.
@@ -87,7 +86,7 @@ PRD Phase 2 and 3 items (bulk upload, many employees in one PDF, WhatsApp/email,
 
 ## 9. What we need from you
 
-20 real Forus reports in week 1 · logo and colours · disclaimer text · Forus's written OK on what we may show (name, logo, signature) · one contact person (reply within 1 working day) · testers in week 6 · cloud account and sub-domain.
+20 real Forus reports in week 1 · logo and colours · disclaimer text · Forus's written OK on what we may show (name, logo, signature) · one contact person (reply within 1 working day) · testers in week 4 · cloud account and sub-domain.
 
 ## 10. Terms
 
