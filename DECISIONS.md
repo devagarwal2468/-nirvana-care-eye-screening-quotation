@@ -14,3 +14,4 @@
 - D12 (2026-12-04): Owner: too many minor questions → page 3 cut from 27 to 7 blocking questions only (layout same?, other partners?, multi-employee PDFs?, signature/reg. no./Forus logo permission, data in India?, cloud account + sub-domain, 20 reports with correct values), each with 'why we need it' and an answer box + answered-by sign-off. Minor points (date format, AXIS 0, PD, Hindi, etc.) will follow the printed report.
 - D13 (2026-12-04): The ₹45,000 offer is the first quotation sent → number NC-Q-2026-001; old 3-option file marked 'Draft — not sent'.
 - D14 (2026-12-04): Deep PRD check (lead + independent Opus audit) → quotation corrected (see quotation/LEAD_CHECK_PRD.md); digital PDFs read without AI per PRD §9; questions now 5. Price/payments unchanged.
+- D15 (2026-12-04): Owner: remove all GST mentions from the ₹45,000 quotation (GSTIN line, GST row, payment note, running-cost heading). TDS line kept.

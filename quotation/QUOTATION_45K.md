@@ -6,7 +6,7 @@
 | **Quotation No.** | NC-Q-2026-001 |
 | **Date** | 4 December 2026 (valid till 3 January 2027) |
 | **To** | Nirvana Care — Product and Engineering Team |
-| **From** | Tattva Tech Solutions, Gwalior · GSTIN: |
+| **From** | Tattva Tech Solutions, Gwalior |
 | **Subject** | Digital Eye Screening Report System — first version (MVP Phase 1), as per your PRD v1.0 dated 3 December 2026 |
 
 ## 1. Price
@@ -14,7 +14,7 @@
 | Item | Amount |
 |---|---|
 | **Complete first version (all "Must have" items in PRD section 12) for the Forus Health report format — design, build, testing, setup on the internet and handover** | **₹45,000 (fixed)** |
-| GST (running costs are separate — section 6) | 18% extra, if applicable |
+| Monthly running costs (section 6) | Paid separately by Nirvana Care |
 
 ## 2. What we will make for you
 
@@ -62,9 +62,9 @@ As suggested in PRD section 9: Next.js, Python FastAPI, PostgreSQL, PyMuPDF, OCR
 | After testing is passed and system is live (week 4) | **₹21,001** |
 | **Total** | **₹45,000** |
 
-Due within 7 days of invoice; last payment due if testing is delayed from your side over 15 days. GST extra if applicable; TDS as per law.
+Due within 7 days of invoice; last payment due if testing is delayed from your side over 15 days. TDS as per law.
 
-## 6. Monthly running cost (paid by Nirvana Care at actual cost, before GST)
+## 6. Monthly running cost (paid by Nirvana Care at actual cost)
 
 - **Server in India** (AWS Mumbai, with database, storage and backups): about ₹6,000 – ₹9,000 per month.
 - **Reading reports:** digital PDF — no AI cost; scanned copy about ₹3 – ₹3.50 each (up to ₹7,000 for 2,000 scanned reports).
